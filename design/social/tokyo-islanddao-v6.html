@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- X post (1600 × 900): Beach Coffee's system, drawn in the spirit of the IslandDAO V6 Japan page
+     (washi paper, sun rays, Fuji, halftone city, a red lattice tower, cherry blossoms). Original art:
+     everything below is drawn in SVG by the script at the bottom. Rendered by render-tokyo-islanddao-v6.mjs. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Figtree:wght@500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+JP:wght@700;900&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .c { position: relative; width: 1600px; height: 900px; overflow: hidden; background: #fbf6ef; font-family: Figtree, Arial, sans-serif; color: #141414; }
+  .hero { position: absolute; inset: 0 0 150px 0; overflow: hidden;
+    background: radial-gradient(1100px 700px at 74% 38%, #fdf0e4 0%, #f8ece0 45%, #f4e9dd 100%); }
+  .rays { position: absolute; inset: 0;
+    background: repeating-conic-gradient(from 0deg at 78% 44%, rgba(214,170,132,.16) 0deg 1.6deg, transparent 1.6deg 7deg);
+    -webkit-mask-image: radial-gradient(900px 700px at 78% 44%, #000 10%, transparent 70%); mask-image: radial-gradient(900px 700px at 78% 44%, #000 10%, transparent 70%); }
+  svg.art { position: absolute; inset: 0; }
+  .fog { position: absolute; left: 0; right: 0; bottom: 0; height: 230px; background: linear-gradient(to top, #fbf6ef 8%, rgba(251,246,239,.85) 40%, rgba(251,246,239,0)); }
+
+  /* top bar, like the event page's */
+  .bar { position: absolute; top: 0; left: 0; right: 0; height: 58px; background: rgba(255,255,255,.92); border-bottom: 1px solid rgba(20,20,20,.08);
+    display: flex; align-items: center; padding: 0 84px; gap: 34px; z-index: 5; }
+  .bar svg { height: 30px; width: auto; display: block; }
+  .bar .nav { display: flex; gap: 26px; font: 600 14px/1 Figtree; color: #6b6b6b; }
+  .bar .nav b { color: #141414; position: relative; }
+  .bar .nav b::after { content: ""; position: absolute; left: 0; right: 0; bottom: -21px; height: 2px; background: #d9412f; }
+  .bar .sp { flex: 1; }
+  .bar .pill { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid rgba(20,20,20,.15); border-radius: 4px; font: 600 13px/1 Figtree; }
+  .bar .pill i { width: 8px; height: 8px; background: #d9412f; display: block; }
+  .bar .btn { height: 34px; padding: 0 16px; display: flex; align-items: center; background: #141414; color: #fff; font: 700 13px/1 Figtree; border-radius: 3px; box-shadow: 3px 3px 0 #d9412f; }
+
+  /* phones with the real app */
+  .phone { position: absolute; width: 272px; height: 482px; border-radius: 42px; background: #0b0f0e; padding: 10px; z-index: 3;
+    box-shadow: 0 30px 60px rgba(60,30,20,.28), 0 0 0 1.5px rgba(255,255,255,.08) inset; }
+  .phone .scr { width: 100%; height: 100%; border-radius: 33px; overflow: hidden; background: #071110; position: relative; }
+  .phone img { width: 100%; display: block; }
+  .phone .notch { position: absolute; top: 18px; left: 50%; width: 74px; height: 20px; margin-left: -37px; border-radius: 20px; background: #000; z-index: 2; }
+  .p1 { left: 905px; top: 150px; transform: rotate(-6deg); }
+  .p2 { left: 1130px; top: 110px; transform: rotate(5deg); }
+  .p2 img { margin-top: -4px; }
+
+  /* text, bottom left */
+  .copy { position: absolute; left: 84px; bottom: 196px; z-index: 4; }
+  .chips { display: flex; align-items: center; gap: 10px; }
+  .chips .k { font: 800 13px/1 Archivo; font-stretch: 125%; letter-spacing: .12em; color: #a0522d; }
+  .chips .k::before { content: "• "; color: #d9412f; }
+  .chips .t { background: #141414; color: #fff; padding: 7px 10px; font: 800 12px/1 Archivo; font-stretch: 125%; letter-spacing: .14em; }
+  .chips .t::before { content: "■ "; color: #d9412f; }
+  .jp { margin: 16px 0 0; font: 900 24px/1 "Noto Sans JP", "IPAGothic", sans-serif; color: #d9412f; letter-spacing: .08em; }
+  h1 { margin: 12px 0 0; font: 900 112px/.9 Archivo, "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.01em; text-transform: uppercase; }
+  .meta { margin-top: 20px; display: flex; gap: 22px; font: 600 16px/1 Figtree; color: #4d4d4d; }
+  .meta span::before { content: ""; display: inline-block; width: 9px; height: 9px; border: 2px solid #d9412f; border-radius: 2px; margin-right: 8px; vertical-align: 0; }
+  .cta { margin-top: 24px; display: inline-flex; align-items: center; height: 46px; padding: 0 20px; background: #141414; color: #fff; font: 700 16px/1 Figtree; box-shadow: 4px 4px 0 #d9412f; }
+
+  /* stat strip */
+  .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; border-top: 2px solid #141414; background: #fff; display: flex; padding: 0 84px; z-index: 4; }
+  .strip div { flex: 1; padding: 30px 26px 0; border-right: 1px solid rgba(20,20,20,.12); }
+  .strip div:last-child { border-right: 0; }
+  .strip b { display: block; font: 900 46px/1 Archivo; font-stretch: 125%; letter-spacing: -.01em; }
+  .strip b em { font-style: normal; color: #d9412f; }
+  .strip span { display: block; margin-top: 14px; font: 600 12px/1.2 "JetBrains Mono", monospace; letter-spacing: .16em; color: #7a7a7a; text-transform: uppercase; }
+</style></head>
+<body>
+<div class="c">
+  <div class="hero">
+    <div class="rays"></div>
+    <svg class="art" id="back" width="1600" height="750" viewBox="0 0 1600 750"></svg>
+    <div class="fog"></div>
+  </div>
+
+  <div class="bar">
+    <!--WORDMARK-->
+    <div class="nav"><b>Coffee</b><span>Ranking</span><span>Tip &amp; Bag</span><span>Guide</span></div>
+    <div class="sp"></div>
+    <div class="pill"><i></i>IslandDAO V6 · Tokyo</div>
+    <div class="btn">Order ☕</div>
+  </div>
+
+  <div class="phone p1"><div class="scr"><div class="notch"></div><img src="../app/screen-1-menu.png" alt=""></div></div>
+  <div class="phone p2"><div class="scr"><div class="notch"></div><img src="../screenshots/race-1-board.png" alt=""></div></div>
+
+  <svg class="art" id="front" width="1600" height="750" viewBox="0 0 1600 750" style="z-index:3;pointer-events:none"></svg>
+
+  <div class="copy">
+    <div class="chips"><span class="k">Beach Coffee Co.</span><span class="t">Next stop: Tokyo</span></div>
+    <p class="jp">オンチェーンのコーヒー</p>
+    <h1>Coffee,<br>onchain.</h1>
+    <div class="meta"><span>Order from your seat on Telegram</span><span>Tips in USDC on Solana</span><span>Solana dApp Store app</span></div>
+    <div class="cta">drinkbeachcoffee.com</div>
+  </div>
+
+  <div class="strip">
+    <div><b>2K<em>+</em></b><span>Coffees at IslandDAO Brazil</span></div>
+    <div><b>94<em>%</em></b><span>Orders via Telegram</span></div>
+    <div><b>5<em>→</em>0</b><span>Minutes waiting in line</span></div>
+    <div><b>SEEKER</b><span>On the Solana dApp Store</span></div>
+  </div>
+</div>
+
+<script>
+// Seeded random so every render is the same picture.
+let seed = 20270301;
+const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+const R = (a, b) => a + rnd() * (b - a);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const back = document.getElementById("back"), front = document.getElementById("front");
+
+// Patterns: halftone dots and windows.
+const defs = el("defs", {}, back);
+const dots = el("pattern", { id: "dots", width: 5, height: 5, patternUnits: "userSpaceOnUse" }, defs);
+el("circle", { cx: 2.5, cy: 2.5, r: 1.15, fill: "rgba(40,40,40,.28)" }, dots);
+const win = el("pattern", { id: "win", width: 9, height: 12, patternUnits: "userSpaceOnUse" }, defs);
+el("rect", { x: 2, y: 3, width: 4, height: 6, fill: "rgba(255,255,255,.55)" }, win);
+const snow = el("linearGradient", { id: "fuji", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+el("stop", { offset: "0", "stop-color": "#d4cdc7" }, snow); el("stop", { offset: "1", "stop-color": "#f1ebe4" }, snow);
+
+// Mount Fuji, behind everything.
+el("path", { d: "M240,700 C420,640 610,470 728,352 L760,328 C772,320 794,320 806,328 L838,352 C956,470 1146,640 1326,700 Z", fill: "url(#fuji)" }, back);
+el("path", { d: "M240,700 C420,640 610,470 728,352 L760,328 C772,320 794,320 806,328 L838,352 C956,470 1146,640 1326,700 Z", fill: "url(#dots)", opacity: .55 }, back);
+el("path", { d: "M708,372 L760,328 C772,320 794,320 806,328 L858,372 L834,384 L818,368 L800,396 L782,372 L764,398 L748,376 L728,390 Z", fill: "#fbf8f4" }, back);
+
+// City skyline in grey halftone, two layers.
+function skyline(x0, x1, hMin, hMax, tone, layer) {
+  let x = x0;
+  while (x < x1) {
+    const w = R(26, 74), h = R(hMin, hMax), y = 750 - h;
+    el("rect", { x, y, width: w, height: h, fill: tone }, layer);
+    el("rect", { x, y, width: w, height: h, fill: "url(#win)", opacity: R(.4, .9) }, layer);
+    el("rect", { x, y, width: w, height: h, fill: "url(#dots)", opacity: .45 }, layer);
+    if (rnd() < .3) el("rect", { x: x + w / 2 - 1, y: y - R(10, 30), width: 2, height: 30, fill: tone }, layer);
+    x += w + R(2, 10);
+  }
+}
+skyline(1040, 1600, 70, 190, "#cdcac7", back);
+skyline(1080, 1600, 110, 330, "#aeaba8", back);
+skyline(1180, 1600, 60, 170, "#94918e", back);
+
+// A red lattice tower (original drawing), right edge.
+const cx = 1510, tTop = 118, base = 750;
+const half = y => 7 + 128 * Math.pow((y - tTop) / (base - tTop), 1.7);
+const tower = el("g", { stroke: "#d9412f", "stroke-width": 2.2, fill: "none", "stroke-linecap": "round" }, back);
+el("line", { x1: cx, y1: 18, x2: cx, y2: tTop, "stroke-width": 3 }, tower);
+for (let y = 40; y < tTop; y += 16) el("line", { x1: cx - 3, y1: y, x2: cx + 3, y2: y }, tower);
+let prev = tTop;
+const levels = [];
+for (let y = tTop; y <= base; y += 26 + (y - tTop) * 0.035) levels.push(Math.min(base, y));
+levels.forEach((y, i) => {
+  const w = half(y);
+  el("line", { x1: cx - w, y1: y, x2: cx + w, y2: y, "stroke-width": i % 5 === 0 ? 3.2 : 1.4 }, tower);
+  if (i) {
+    const w0 = half(prev);
+    el("line", { x1: cx - w0, y1: prev, x2: cx + w, y2: y, "stroke-width": 1.2 }, tower);
+    el("line", { x1: cx + w0, y1: prev, x2: cx - w, y2: y, "stroke-width": 1.2 }, tower);
+  }
+  prev = y;
+});
+// legs
+const leg = s => { let d = ""; for (let y = tTop; y <= base; y += 6) d += (d ? "L" : "M") + (cx + s * half(y)) + "," + y; return d; };
+el("path", { d: leg(-1), "stroke-width": 4 }, tower); el("path", { d: leg(1), "stroke-width": 4 }, tower);
+// observation decks
+const deck = (y, w, h) => { el("rect", { x: cx - w, y, width: 2 * w, height: h, fill: "#d9412f", stroke: "none" }, back);
+  el("rect", { x: cx - w + 4, y: y + 4, width: 2 * w - 8, height: h - 8, fill: "rgba(255,255,255,.75)", stroke: "none" }, back); };
+deck(232, 22, 20); deck(452, 58, 30);
+// arch between the legs
+el("path", { d: `M${cx - half(700) + 6},750 Q${cx},610 ${cx + half(700) - 6},750`, stroke: "#d9412f", "stroke-width": 4, fill: "#fbf6ef" }, back);
+
+// Cherry blossoms, in front of the phones.
+function bez(p0, p1, p2, p3, t) { const u = 1 - t; return [0, 1].map(i => u*u*u*p0[i] + 3*u*u*t*p1[i] + 3*u*t*t*p2[i] + t*t*t*p3[i]); }
+function branch(p0, p1, p2, p3, width, layer, flowers) {
+  el("path", { d: `M${p0} C${p1} ${p2} ${p3}`, stroke: "#4a3a36", "stroke-width": width, fill: "none", "stroke-linecap": "round" }, layer);
+  for (let i = 0; i < flowers; i++) {
+    const [x, y] = bez(p0, p1, p2, p3, R(.05, 1));
+    blossom(x + R(-26, 26), y + R(-22, 22), R(9, 19), layer);
+  }
+}
+function blossom(x, y, r, layer) {
+  const g = el("g", { transform: `translate(${x},${y}) rotate(${R(0, 72)})` }, layer);
+  for (let k = 0; k < 5; k++) {
+    el("ellipse", { cx: 0, cy: -r * .55, rx: r * .42, ry: r * .6, transform: `rotate(${k * 72})`, fill: rnd() < .5 ? "#f6b8c8" : "#f3a3b8", stroke: "#e98aa3", "stroke-width": .8 }, g);
+  }
+  el("circle", { cx: 0, cy: 0, r: r * .22, fill: "#c9375f" }, g);
+  for (let k = 0; k < 5; k++) el("circle", { cx: Math.cos(k) * r * .32, cy: Math.sin(k) * r * .32, r: 1.2, fill: "#8a1f3c" }, g);
+}
+branch([1640, 30], [1500, 58], [1340, 34], [1170, 70], 9, front, 24);
+branch([1600, 44], [1585, 110], [1570, 150], [1540, 200], 4, front, 8);
+branch([1170, 70], [1100, 84], [1030, 70], [960, 100], 4, front, 8);
+branch([-20, 70], [70, 90], [150, 60], [250, 110], 6, front, 12);
+branch([120, 82], [150, 130], [190, 150], [230, 190], 3, front, 5);
+// falling petals
+for (let i = 0; i < 26; i++) {
+  const x = R(260, 1600), y = R(140, 620);
+  if (x > 880 && x < 1480 && y > 100) continue; // keep the phone screens clear
+  el("ellipse", { cx: x, cy: y, rx: R(4, 8), ry: R(2.5, 4.5), transform: `rotate(${R(0, 180)} ${x} ${y})`, fill: "#f3a7bb", opacity: R(.55, .9) }, front);
+}
+</script>
+</body></html>
