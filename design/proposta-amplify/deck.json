@@ -9,7 +9,6 @@
   "order": [
     "cover",
     "brief",
-    "packages",
     "menu",
     "included",
     "pricing",
@@ -21,8 +20,8 @@
       "start": "cover"
     },
     "s2": {
-      "description": "A proposta, o cardápio e o que está incluído",
-      "start": "packages"
+      "description": "O cardápio e o que está incluído",
+      "start": "menu"
     },
     "s3": {
       "description": "Investimento e condições",
