@@ -51,11 +51,14 @@ addEventListener('resize', fit); fit();
 </script></body></html>`;
 writeFileSync(here + "preview.html", preview);
 
+// No PDF a página é montada com setContent, sem pasta base: as fotos de img/ vão embutidas.
+const inline = html => html.replace(/src="(img\/[^"]+)"/g, (_, f) =>
+  `src="data:image/jpeg;base64,${readFileSync(here + f).toString("base64")}"`);
 const pdfHtml = `<!doctype html><html><head><meta charset="utf-8">${fonts}<style>
 @page { size: 1920px 1080px; margin: 0; }
 ${base}
 section { break-after: page; } aside { display: none; }
-</style></head><body>${slides.join("\n")}</body></html>`;
+</style></head><body>${inline(slides.join("\n"))}</body></html>`;
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
