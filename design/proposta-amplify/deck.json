@@ -1,13 +1,33 @@
 {
   "v": 4,
-  "createdOnFiles": { "v": 1, "at": "2026-12-10T12:00:00Z" },
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-10T12:00:00Z"
+  },
   "lists": "css",
   "title": "Amplify — Proposta de Operação de Café",
-  "order": ["cover", "brief", "packages", "included", "pricing", "close"],
+  "order": [
+    "cover",
+    "brief",
+    "packages",
+    "menu",
+    "included",
+    "pricing",
+    "close"
+  ],
   "sections": {
-    "s1": { "description": "O pedido e o que ele significa em números", "start": "cover" },
-    "s2": { "description": "A proposta e o que está incluído", "start": "packages" },
-    "s3": { "description": "Como funciona o preço e o pagamento", "start": "pricing" }
+    "s1": {
+      "description": "O escopo do evento",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "A proposta, o cardápio e o que está incluído",
+      "start": "packages"
+    },
+    "s3": {
+      "description": "Investimento e condições",
+      "start": "pricing"
+    }
   },
   "faces": {
     "lora": {
