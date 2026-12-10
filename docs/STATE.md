@@ -19,6 +19,7 @@ Atualizado em 11/11/2026, bot e Âncora na **v1.17.6**, no domínio próprio **d
 | Operação e incidentes | `telegram-bot/OPERATIONS.md` |
 | Banner "Scan to order" (QR para o bot, para o notebook da barra) | `design/banner/` |
 | Deck do pitch (6 slides) | https://claude.ai/artifact/RUnS6FtZHQ3U3VDCtxgbKS (cópia em `design/deck/`) |
+| Proposta Amplify (6 slides, 14–18/12/2026, Bom Retiro, Joinville) | `design/proposta-amplify/` no formato do artifact de Slides do Island DAO (https://claude.ai/artifact/VHN4de9y1DeR17sJLDVHSr). Fixo R$ 8.360 + R$ 1,85 por café servido (~R$ 9.470 para 600 cafés), hospedagem em hotel perto por conta do Eric, sistema de pedidos sem custo extra. Prévia e PDF: `NODE_PATH=$(npm root -g) node render.mjs` na pasta. Falta preencher os [colchetes] e as fotos do bar |
 | Arquivos de design (impressão, camiseta, adesivo, posts do X, prints) | `design/` (índice em `design/README.md`) |
 | App instalável / Solana dApp Store (Seeker) | `https://drinkbeachcoffee.com/app` como PWA, pacote Android `com.drinkbeachcoffee.app`; ficha da loja e imagens em `design/app/`; passo a passo em `docs/SEEKER.md` |
 | Vídeos com locução e música | `design/video/` (`beach-coffee-race-voice.mp4`, `beach-coffee-game-voice.mp4`, check-in); áudios e roteiro em `design/video/audio/` (ElevenLabs via Higgsfield; o host `d8j0ntlcm91z4.cloudfront.net` foi liberado no ambiente para baixar) |

@@ -1,0 +1,23 @@
+{
+  "v": 4,
+  "createdOnFiles": { "v": 1, "at": "2026-12-10T12:00:00Z" },
+  "lists": "css",
+  "title": "Amplify — Proposta de Operação de Café",
+  "order": ["cover", "brief", "packages", "included", "pricing", "close"],
+  "sections": {
+    "s1": { "description": "O pedido e o que ele significa em números", "start": "cover" },
+    "s2": { "description": "A proposta e o que está incluído", "start": "packages" },
+    "s3": { "description": "Como funciona o preço e o pagamento", "start": "pricing" }
+  },
+  "faces": {
+    "lora": {
+      "family": "Lora",
+      "href": "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+    },
+    "nunito-sans": {
+      "family": "Nunito Sans",
+      "href": "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
