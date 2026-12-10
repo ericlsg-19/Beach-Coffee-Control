@@ -52,8 +52,10 @@ addEventListener('resize', fit); fit();
 writeFileSync(here + "preview.html", preview);
 
 // No PDF a página é montada com setContent, sem pasta base: as fotos de img/ vão embutidas.
-const inline = html => html.replace(/src="(img\/[^"]+)"/g, (_, f) =>
-  `src="data:image/jpeg;base64,${readFileSync(here + f).toString("base64")}"`);
+const data = f => `data:image/jpeg;base64,${readFileSync(here + f).toString("base64")}`;
+const inline = html => html
+  .replace(/src="(img\/[^"]+)"/g, (_, f) => `src="${data(f)}"`)
+  .replace(/url\((img\/[^)]+)\)/g, (_, f) => `url(${data(f)})`);
 const pdfHtml = `<!doctype html><html><head><meta charset="utf-8">${fonts}<style>
 @page { size: 1920px 1080px; margin: 0; }
 ${base}
