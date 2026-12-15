@@ -429,7 +429,7 @@ test("/web3: the page for web3 organizers in English, its bag image, and a ready
 
 test("/eventos estimate: set-up fixed, hours scale the per-guest part, R$ 1,500 minimum, R$ 50 favors", async () => {
   const { estimate } = await import("../src/eventspage.js");
-  assert.deepEqual(estimate({ guests: 100, hours: 3 }), { total: 2000, low: 1800, high: 2200 });
+  assert.deepEqual(estimate({ guests: 100, hours: 3 }), { total: 2000, low: 1800, high: 2200, custom: false });
   assert.equal(estimate({ guests: 100, hours: 5 }).total, 500 + 15 * 100 * 1.3);   // the R$ 500 isn't scaled
   assert.equal(estimate({ guests: 20, hours: 2 }).total, 1500);                     // the minimum
   assert.equal(estimate({ guests: 100, hours: 3, favors: 40 }).total, 2000 + 40 * 50);
@@ -1406,7 +1406,10 @@ test("/eventos estimate over several days: set-up once, the per-guest part repea
   assert.equal(estimate({ guests: 100, hours: 8, days: 2 }).total, 500 + 15 * 100 * 1.75 * 2);   // 2 days of 8 h
   assert.equal(estimate({ guests: 100, hours: 4, days: 2 }).total, 500 + 15 * 100 * 1.15 * 2);   // 2 days of 4 h
   assert.equal(estimate({ guests: 20, hours: 2, days: 2 }).total, 1500);                          // still the minimum
-  assert.equal(PRICING.maxDays, 7);
+  assert.equal(PRICING.maxDays, 30);
+  // From 4 days on: no number, a personalized quote (a real 20-day event for 40 people was R$ 16k).
+  assert.equal(estimate({ guests: 40, hours: 8, days: 20 }).custom, true);
+  assert.equal(estimate({ guests: 40, hours: 8, days: 3 }).custom, false);
   // From 3 days on, 10% off the per-guest part; the R$ 500 set-up is not discounted.
   assert.equal(estimate({ guests: 100, hours: 8, days: 3 }).total, 500 + 15 * 100 * 1.75 * 3 * 0.9);
   assert.equal(estimate({ guests: 100, hours: 8, days: 2 }).total, 500 + 15 * 100 * 1.75 * 2);
@@ -1416,4 +1419,6 @@ test("/eventos estimate over several days: set-up once, the per-guest part repea
   assert.match(html, /id="daysPlus"/);
   assert.match(html, /"8":1\.75/);
   assert.doesNotMatch(html, /id="favors"|id="milk"/, "favors and milk are agreed in the chat");
+  assert.match(html, /"quoteDays":4/);
+  assert.match(html, /Orçamento personalizado/);
 });

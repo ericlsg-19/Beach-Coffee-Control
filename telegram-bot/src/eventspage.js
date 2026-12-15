@@ -13,7 +13,8 @@ export const PRICING = {
   base: 500,          // set-up and travel in Floripa: once per event, so neither hours nor days scale it
   perGuest: 15,       // per guest, for a 3-hour service on one day
   hours: { 2: 0.85, 3: 1, 4: 1.15, 5: 1.3, 6: 1.45, 8: 1.75 },   // hours a day, applied to the per-guest part only
-  maxDays: 7,         // hackathons and conferences: the per-guest part repeats every day
+  maxDays: 30,        // hackathons and conferences: the per-guest part repeats every day
+  quoteDays: 4,       // from 4 days on no number: a personalized quote in the chat (a real one: 20 days, 40 people, R$ 16k)
   longEvent: { days: 3, discount: 0.1 },   // from 3 days on, 10% off the per-guest part (set-up unchanged)
   minimum: 1500,
   favor: 50,          // per 250 g bag of coffee as a party favor (lembrancinha)
@@ -34,7 +35,7 @@ export function estimate({ guests, hours, days = 1, favors = 0 }) {
   const off = days >= p.longEvent.days ? 1 - p.longEvent.discount : 1;
   const total = Math.max(p.minimum, p.base + p.perGuest * guests * p.hours[hours] * days * off) + favors * p.favor;
   const round50 = n => Math.round(n / 50) * 50;
-  return { total, low: round50(total * (1 - p.range)), high: round50(total * (1 + p.range)) };
+  return { total, low: round50(total * (1 - p.range)), high: round50(total * (1 + p.range)), custom: days >= p.quoteDays };
 }
 
 export function eventsHtml() {
@@ -258,7 +259,7 @@ const PAGE = String.raw`<!doctype html>
       <div class="field">
         <span class="label">Dias de evento</span>
         <div class="days"><button type="button" id="daysMinus" aria-label="Menos um dia">−</button><output id="daysOut">1 dia</output><button type="button" id="daysPlus" aria-label="Mais um dia">+</button></div>
-        <p class="hint">Hackathons, conferências e feiras podem ter vários dias. A partir de 3 dias, 10% de desconto.</p>
+        <p class="hint">Hackathons, conferências e feiras podem ter vários dias. 3 dias: 10% de desconto. 4 dias ou mais: orçamento personalizado.</p>
       </div>
       <div class="field">
         <span class="label">Horas por dia</span>
@@ -269,14 +270,14 @@ const PAGE = String.raw`<!doctype html>
         <div class="field"><label for="city">Local</label><input type="text" id="city" placeholder="Florianópolis"></div>
       </div>
       <div class="result">
-        <div class="k">Estimativa</div>
+        <div class="k" id="estimateK">Valor aproximado</div>
         <div class="v" id="estimate">R$ –</div>
         <p id="estimateNote"></p>
       </div>
       <div class="send">
         <a class="btn wa full" id="sendWa" href="#" target="_blank" rel="noopener">Solicitar orçamento pelo WhatsApp</a>
         <button class="btn ghost full" id="sendIg" type="button">Prefiro o Instagram</button>
-        <p class="note">Valor estimado. O orçamento final é confirmado na conversa, de acordo com a data e o local. Pagamento: 50% na reserva e 50% ao final do evento.</p>
+        <p class="note">Valor aproximado. O orçamento final é confirmado na conversa, de acordo com a data e o local. Pagamento: 50% na reserva e 50% ao final do evento.</p>
       </div>
     </form>
   </div>
@@ -337,12 +338,14 @@ const PAGE = String.raw`<!doctype html>
   $("hours").innerHTML = Object.keys(C.pricing.hours).map(h => '<button type="button" data-hours="' + h + '">' + h + "h</button>").join("");
 
   // Set-up and travel are fixed (once per event); the hours a day and the days scale the per-guest part,
-  // with 10% off it from 3 days on. Party favors and lactose-free or plant milk are agreed in the chat.
+  // with 10% off it from 3 days on. The page shows only "a partir de" (the low end), never a closed price;
+  // from 4 days on it shows no number: long events get a personalized quote in the chat.
+  // Party favors and lactose-free or plant milk are agreed in the chat.
   function estimate() {
     const p = C.pricing;
     const discount = state.days >= p.longEvent.days;
     const total = Math.max(p.minimum, p.base + p.perGuest * state.guests * p.hours[state.hours] * state.days * (discount ? 1 - p.longEvent.discount : 1));
-    return { discount, low: round50(total * (1 - p.range)), high: round50(total * (1 + p.range)) };
+    return { discount, custom: state.days >= p.quoteDays, low: round50(total * (1 - p.range)), high: round50(total * (1 + p.range)) };
   }
   function message(e) {
     const d = $("date").value ? $("date").value.split("-").reverse().join("/") : "a definir";
@@ -355,7 +358,8 @@ const PAGE = String.raw`<!doctype html>
       "Convidados: " + state.guests + (state.days > 1 ? " por dia" : ""),
       "Duração: " + durationText(),
     ];
-    lines.push("", "Estimativa do site: " + brl(e.low) + " a " + brl(e.high) + (e.discount ? " (com 10% de desconto a partir de 3 dias)" : ""));
+    lines.push("", e.custom ? "Gostaria de um orçamento personalizado para um evento de vários dias."
+      : "Valor aproximado do site: a partir de " + brl(e.low) + (e.discount ? " (com 10% de desconto em 3 dias)" : ""));
     return lines.join("\n");
   }
   function render() {
@@ -363,12 +367,15 @@ const PAGE = String.raw`<!doctype html>
     document.querySelectorAll("[data-hours]").forEach(b => b.classList.toggle("on", Number(b.dataset.hours) === state.hours));
     $("guestsOut").textContent = state.guests;
     const e = estimate();
-    $("estimate").textContent = brl(e.low) + " – " + brl(e.high);
+    $("estimateK").textContent = e.custom ? "Orçamento personalizado" : "Valor aproximado";
+    $("estimate").textContent = e.custom ? "Sob consulta" : "a partir de " + brl(e.low);
+    $("sendWa").textContent = e.custom ? "Pedir orçamento personalizado pelo WhatsApp" : "Solicitar orçamento pelo WhatsApp";
     $("daysOut").textContent = daysText(state.days);
     $("daysMinus").disabled = state.days <= 1;
     $("daysPlus").disabled = state.days >= C.pricing.maxDays;
-    $("estimateNote").textContent = typeName(state.type) + " · " + state.guests + " convidados" + (state.days > 1 ? " por dia" : "") + " · " + durationText() +
-      (e.discount ? " · 10% de desconto a partir de 3 dias" : "");
+    $("estimateNote").textContent = e.custom
+      ? "Para eventos de " + C.pricing.quoteDays + " dias ou mais, montamos uma proposta sob medida, com valor por dia mais baixo. " + typeName(state.type) + " · " + state.guests + " convidados por dia · " + durationText() + "."
+      : typeName(state.type) + " · " + state.guests + " convidados" + (state.days > 1 ? " por dia" : "") + " · " + durationText() + (e.discount ? " · 10% de desconto em 3 dias" : "");
     $("sendWa").href = wa(message(e));
   }
 
