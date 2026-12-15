@@ -1,6 +1,6 @@
 # Estado do projeto (para retomar numa conversa nova)
 
-Atualizado em 11/11/2026, bot e Âncora na **v1.17.6**, no domínio próprio **drinkbeachcoffee.com** (Solflare como carteira principal).
+Atualizado em 15/12/2026, bot e Âncora na **v1.18.0**, no domínio próprio **drinkbeachcoffee.com** (Solflare como carteira principal).
 
 ## O que existe e onde
 
@@ -74,6 +74,7 @@ Atualizado em 11/11/2026, bot e Âncora na **v1.17.6**, no domínio próprio **d
 - 11/11: v1.17.2 no ar: **pacotes numerados pela ordem de venda** (#1, #2…) nas mensagens do bot e no Âncora; antes aparecia o id do pagamento (contava todos os checkouts, ex. #154). Estoque: 9 pacotes (ajustar com `/bags 9`).
 - 12/11: v1.17.3 no ar: **/web3 virou o case de sucesso da Island DAO** (1.5k+ cafés, linha do tempo do mês, o que construímos com prints reais em `/web3/app|panel|tip.webp`, a edição, "Now imagine it at yours" e o formulário de reserva). Prints em `telegram-bot/src/web3shots.js`.
 - 12/11: v1.17.5 no ar: /web3 com 4º print (top 10 final da coffee race com o boost de 1 USDC) e agradecimento à Superteam Argentina. Corrigido o nome público no ranking quando o sobrenome começa com emoji (aparecia "Tony �."; agora "Tony").
+- 15/12: v1.18.0 no ar: **página de eventos premium** (`/eventos`): verde-escuro, creme e dourado, como a capa do Facebook. Topo com a foto da xícara (`/eventos/hero.webp`, de `design/facebook/photo-cup.jpg`, gerada no ElevenLabs) em tela cheia no computador e em faixa no celular; botões dourados, simulador e cartões no mesmo estilo. Textos, preços e WhatsApp iguais. Capa do Facebook em `design/facebook/` (1640×856).
 - Números de 27/10 (terça): 97 bebidas, Telegram 17, barra 80, 13 clientes no Telegram, pico 14–15h, Latte 19.
 
 ## Pendências

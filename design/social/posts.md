@@ -104,3 +104,16 @@ Friday, 94% came through a bot I vibecoded between shifts.
 
 Scariest thing this week: how fast builders stopped waiting in line 👻☕
 ```
+
+## IslandDAO V6 em Tóquio (`beach-coffee-tokyo-islanddao-v6.png`)
+
+Card no estilo da página do IslandDAO Japan (papel creme, raios, Fuji, cidade em retícula, torre vermelha, cerejeiras), arte original desenhada em SVG em `tokyo-islanddao-v6.html` (render: `node render-tokyo-islanddao-v6.mjs`). Celulares com telas reais do app (cardápio e corrida do café).
+
+```
+IslandDAO V6 is heading to Tokyo 🗼🌸
+
+At IslandDAO Brazil we poured 2k+ coffees:
+94% ordered from Telegram, zero minutes in line, tips in USDC on Solana.
+
+Coffee, onchain. Next stop: Tokyo ☕🇯🇵
+```
