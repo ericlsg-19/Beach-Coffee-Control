@@ -1,6 +1,6 @@
 # Estado do projeto (para retomar numa conversa nova)
 
-Atualizado em 15/12/2026, bot e Âncora na **v1.19.1** (em branch, aguardando aprovação), no domínio próprio **drinkbeachcoffee.com** (Solflare como carteira principal).
+Atualizado em 15/12/2026, bot e Âncora na **v1.19.1**, no domínio próprio **drinkbeachcoffee.com** (Solflare como carteira principal).
 
 ## O que existe e onde
 
@@ -76,7 +76,7 @@ Atualizado em 15/12/2026, bot e Âncora na **v1.19.1** (em branch, aguardando ap
 - 12/11: v1.17.5 no ar: /web3 com 4º print (top 10 final da coffee race com o boost de 1 USDC) e agradecimento à Superteam Argentina. Corrigido o nome público no ranking quando o sobrenome começa com emoji (aparecia "Tony �."; agora "Tony").
 - 15/12: v1.18.0 no ar: **página de eventos premium** (`/eventos`): verde-escuro, creme e dourado, como a capa do Facebook. Topo com a foto da xícara (`/eventos/hero.webp`, de `design/facebook/photo-cup.jpg`, gerada no ElevenLabs) em tela cheia no computador e em faixa no celular; botões dourados, simulador e cartões no mesmo estilo. Textos, preços e WhatsApp iguais. Capa do Facebook em `design/facebook/` (1640×856).
 - 15/12: v1.19.0 no ar: simulador do `/eventos` com **dias de evento** (1 a 7, `maxDays`) e **horas por dia** 2, 3, 4, 5, 6 ou 8 h (fatores 0,85 · 1 · 1,15 · 1,3 · 1,45 · 1,75); a montagem de R$ 500 entra uma vez, a parte por convidado se repete a cada dia, com **10% de desconto a partir de 3 dias** (`longEvent`); novo tipo "Hackathon ou conferência". Saíram do simulador as caixas de lembrancinhas e de leite sem lactose/vegetal (combinados na conversa; o FAQ continua explicando). A mensagem do WhatsApp diz "3 dias de 8 horas", "100 por dia" e o desconto. Valores em `PRICING` (`telegram-bot/src/eventspage.js`).
-- 15/12: v1.19.1 (**branch, aguardando aprovação para deploy**): o simulador do `/eventos` mostra só **"a partir de R$ X"** (o piso da faixa, "Valor aproximado"), sem o teto; **4 dias ou mais: sem número**, "Orçamento personalizado · Sob consulta" e o botão "Pedir orçamento personalizado pelo WhatsApp" (dias até 30, `quoteDays: 4`). Referência real do Eric: 20 dias para 40 pessoas = R$ 16 mil (≈ R$ 20 por pessoa por dia), bem abaixo da fórmula esticada.
+- 15/12: v1.19.1 no ar: o simulador do `/eventos` mostra só **"a partir de R$ X"** (o piso da faixa, "Valor aproximado"), sem o teto; **4 dias ou mais: sem número**, "Orçamento personalizado · Sob consulta" e o botão "Pedir orçamento personalizado pelo WhatsApp" (dias até 30, `quoteDays: 4`). Referência real do Eric: 20 dias para 40 pessoas = R$ 16 mil (≈ R$ 20 por pessoa por dia), bem abaixo da fórmula esticada.
 - Números de 27/10 (terça): 97 bebidas, Telegram 17, barra 80, 13 clientes no Telegram, pico 14–15h, Latte 19.
 
 ## Pendências
