@@ -1422,3 +1422,77 @@ test("/eventos estimate over several days: set-up once, the per-guest part repea
   assert.match(html, /"quoteDays":4/);
   assert.match(html, /Orçamento personalizado/);
 });
+
+// ---------- Home page (site/) ----------
+
+test("home page: GET / serves the site in Portuguese, with the bot's menu, its images and no web3 up front", async () => {
+  const { env } = setup();
+  const res = await worker.fetch(new Request("https://bot/"), env);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "text/html; charset=utf-8");
+  const html = await res.text();
+  const { SITE_HTML } = await import("../src/site-html.js");
+  assert.equal(html, SITE_HTML);
+  assert.match(html, /<html lang="pt-BR">/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/drinkbeachcoffee\.com\/site\/hero\.webp">/);
+  assert.ok(!/<script type="module" src=|<link rel="stylesheet" href="\/assets/.test(html), "JS and CSS are inlined");
+  for (const text of ["Café especial", "Do grão à", "Leve o coffee bar para o seu evento", "Simular orçamento", "2 mil+",
+    "Encomendar pelo WhatsApp", "Vamos servir o seu", "wa.me/", "5548998300443", "beachcoffee.co", "/eventos", "/privacy", "/terms", "Eventos web3 →"]) {
+    assert.ok(html.includes(text), text);
+  }
+  // Web2 page: the only web3 is the footer link to /web3.
+  assert.ok(!/\b(solana|seeker|telegram|cripto|crypto|usdc)\b/i.test(html), "no crypto words on the home page");
+  // Same drinks as the bot, in the same order.
+  const bot = readFileSync(new URL("../src/worker.js", import.meta.url), "utf8");
+  const botIds = [...bot.matchAll(/\{ id: "([a-z]+)",\s*name: "[^"]+" \}/g)].map(m => m[1]);
+  const siteIds = [...html.matchAll(/\{id:[`"']([a-z]+)[`"'],name:[^}]*?,temp:/g)].map(m => m[1]);
+  assert.deepEqual(siteIds, botIds);
+
+  const head = await worker.fetch(new Request("https://bot/", { method: "HEAD" }), env);
+  assert.equal(head.status, 200);
+  assert.equal(head.headers.get("content-type"), "text/html; charset=utf-8");
+  assert.equal(await head.text(), "");
+
+  for (const name of ["hero", "hero-m", "step-1", "step-2", "step-3", "bag", "shirt"]) {
+    const img = await worker.fetch(new Request(`https://bot/site/${name}.webp`), env);
+    assert.equal(img.headers.get("content-type"), "image/webp", name);
+    const bytes = new Uint8Array(await img.arrayBuffer());
+    assert.equal(String.fromCharCode(...bytes.slice(0, 4)) + String.fromCharCode(...bytes.slice(8, 12)), "RIFFWEBP", name);
+    assert.ok(html.includes(`/site/${name}.webp`), `${name} is used by the page`);
+  }
+  for (const path of ["/site/nope.webp", "/site/constructor.webp", "/site/toString.webp"]) {
+    assert.notEqual((await worker.fetch(new Request("https://bot" + path), env)).headers.get("content-type"), "image/webp", path);
+  }
+});
+
+test("home page doesn't touch the bot: POST / is still the webhook; /panel, /app, /pay, /eventos and /health are unchanged", async () => {
+  const { env, calls, post } = setup();
+  const res = await post(msg(ANA, "/start"));
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), "ok");
+  assert.match(calls.at(-1).body.text, /tap <b>Order ☕<\/b> at the bottom/);
+  assert.equal((await worker.fetch(new Request("https://bot/", { method: "POST", body: "{}" }), env)).status, 403);
+
+  const { SITE_HTML } = await import("../src/site-html.js");
+  const { ANCORA_HTML } = await import("../src/ancora-html.js");
+  const get = async path => { const r = await worker.fetch(new Request("https://bot" + path), env); return { r, body: await r.text() }; };
+  let { r, body } = await get("/panel");
+  assert.equal(r.status, 200); assert.ok(body.includes(ANCORA_HTML.slice(0, 2000)));
+  ({ r, body } = await get("/app"));
+  assert.equal(r.status, 200); assert.match(body, /telegram-web-app\.js/);
+  ({ r, body } = await get("/pay"));
+  assert.equal(r.status, 200); assert.notEqual(body, SITE_HTML);
+  ({ r, body } = await get("/eventos"));
+  assert.equal(r.status, 200); assert.match(body, /<title>Coffee bar para eventos · Beach Coffee Co\.<\/title>/);
+  ({ r, body } = await get("/health"));
+  assert.equal(r.status, 200); assert.equal(JSON.parse(body).ok, true);
+
+  // On the old workers.dev address the home page moves to our domain like the other pages; the webhook doesn't.
+  env.WEBHOOK_URL = "https://beachcoffee.example";
+  const old = "https://beach-coffee-bot.beachcoffeeco.workers.dev";
+  const moved = await worker.fetch(new Request(old + "/"), env);
+  assert.equal(moved.status, 301);
+  assert.equal(moved.headers.get("location"), "https://beachcoffee.example/");
+  const hook = await worker.fetch(new Request(old + "/", { method: "POST", headers: { "X-Telegram-Bot-Api-Secret-Token": "s" }, body: JSON.stringify(msg(ANA, "/start")) }), env);
+  assert.equal(await hook.text(), "ok");
+});
