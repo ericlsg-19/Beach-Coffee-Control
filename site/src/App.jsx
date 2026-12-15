@@ -288,9 +288,9 @@ function Shop() {
         <ul className="mt-16 grid gap-5 md:mt-20 md:grid-cols-2 lg:grid-cols-3">
           {PRODUCTS.map(p => (
             <li data-reveal key={p.id} data-product={p.id} className="card-line group flex flex-col overflow-hidden rounded-[26px]">
-              <div className={`relative aspect-[4/5] overflow-hidden ${p.tone === "light" ? "bg-paper" : "bg-[radial-gradient(120%_80%_at_50%_30%,#1c3a31,#0d1a16)]"}`}>
+              <div className={`relative aspect-[4/5] overflow-hidden ${p.tone === "photo" ? "bg-[#e0dad2]" : "bg-[radial-gradient(120%_80%_at_50%_30%,#1c3a31,#0d1a16)]"}`}>
                 <img src={p.img} alt={p.alt} loading="lazy" decoding="async"
-                  className={`absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04] ${p.tone === "light" ? "object-contain p-4" : "object-contain p-10 drop-shadow-[0_30px_40px_rgba(0,0,0,.5)]"}`} />
+                  className={`absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04] ${p.tone === "photo" ? "object-cover" : "object-contain p-10 drop-shadow-[0_30px_40px_rgba(0,0,0,.5)]"}`} />
               </div>
               <div className="flex flex-1 flex-col p-7">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">{p.detail}</p>

@@ -26,9 +26,8 @@ for (const [name, c] of Object.entries(crops)) {
     .resize({ width: c.resize }).webp({ quality: 70 }).toFile(new URL(`${name}.webp`, out).pathname);
 }
 
-// The T-shirt mockup (front and back), without the labels under it.
-await sharp(new URL("design/shirt/mockup-final.svg", root).pathname, { density: 144 })
-  .extract({ left: 0, top: 0, width: 1800, height: 1060 })
-  .resize({ width: 1000 }).webp({ quality: 78 }).toFile(new URL("shirt.webp", out).pathname);
+// The T-shirt product shot (front and back, 4:5), drawn by design/templates/shirt-product.mjs.
+await sharp(new URL("design/shirt/product-verde-card.png", root).pathname)
+  .resize({ width: 800 }).webp({ quality: 80 }).toFile(new URL("shirt.webp", out).pathname);
 
 console.log("public/site: hero, hero-m, step-1..3, bag, shirt");

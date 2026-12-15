@@ -99,7 +99,7 @@ export const PRODUCTS = [
     text: "A logo na frente e Hebreus 6:19 nas costas: “uma âncora para a alma, firme e segura”.",
     img: "/site/shirt.webp",
     alt: "Camiseta Beach Coffee Co., frente e costas",
-    tone: "light",
+    tone: "photo",
     message: "Olá! Quero encomendar a camiseta Beach Coffee Co. Quais tamanhos e cores vocês têm, e qual o valor?",
   },
 ];
