@@ -22,6 +22,7 @@ import { ANCORA_HTML } from "./ancora-html.js";
 import { WEB3_IIFE } from "./vendor/web3-iife.js";
 import { payPageHtml } from "./paypage.js";
 import { eventsHtml } from "./eventspage.js";
+import { EVENTS_HERO_WEBP } from "./eventshero.js";
 import { web3Html } from "./web3page.js";
 import { guideHtml } from "./guidepage.js";
 import { patrons, patronsPanel, savePatronTip, deletePatronTip } from "./patrons.js";
@@ -54,7 +55,7 @@ const DRINKS = [
 ];
 
 // Keep in step with the Âncora page (ancora/ancora.html): same menu, same version.
-const VERSION = "1.17.6";
+const VERSION = "1.18.0";
 
 const TIME_ZONE = "America/Sao_Paulo";
 const MAX_PENDING_PER_CUSTOMER = 3;
@@ -1454,6 +1455,10 @@ export default {
     }
     if (path === "/guide" || path === "/guide/") {
       return new Response(guideHtml(), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
+    }
+    if (path === "/eventos/hero.webp") {
+      const bytes = Uint8Array.from(atob(EVENTS_HERO_WEBP), c => c.charCodeAt(0));
+      return new Response(bytes, { headers: { "content-type": "image/webp", "cache-control": "public, max-age=86400" } });
     }
     if (path === "/eventos" || path === "/eventos/") {
       return new Response(eventsHtml(), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
