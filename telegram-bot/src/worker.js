@@ -1451,8 +1451,8 @@ export default {
     }
     const siteImage = path.match(/^\/site\/([a-z0-9-]+)\.webp$/);
     if (siteImage) {
-      // hero and bag are the /eventos and /web3 pictures; the rest are the home page's own.
-      const images = { ...SITE_IMAGES, hero: EVENTS_HERO_WEBP, bag: WEB3_BAG_WEBP };
+      // hero is the /eventos picture; the rest are the home page's own.
+      const images = { ...SITE_IMAGES, hero: EVENTS_HERO_WEBP };
       const b64 = Object.hasOwn(images, siteImage[1]) ? images[siteImage[1]] : null;
       if (b64) return new Response(Uint8Array.from(atob(b64), c => c.charCodeAt(0)),
         { headers: { "content-type": "image/webp", "cache-control": "public, max-age=86400" } });

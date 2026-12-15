@@ -1460,6 +1460,10 @@ test("home page: GET / serves the site in Portuguese, with the bot's menu, its i
     assert.equal(String.fromCharCode(...bytes.slice(0, 4)) + String.fromCharCode(...bytes.slice(8, 12)), "RIFFWEBP", name);
     assert.ok(html.includes(`/site/${name}.webp`), `${name} is used by the page`);
   }
+  // The shop's bag is the neutral one; /web3 keeps the Island DAO edition.
+  const { SITE_IMAGES } = await import("../src/site-images.js");
+  const { WEB3_BAG_WEBP } = await import("../src/web3bag.js");
+  assert.notEqual(SITE_IMAGES.bag, WEB3_BAG_WEBP);
   for (const path of ["/site/nope.webp", "/site/constructor.webp", "/site/toString.webp"]) {
     assert.notEqual((await worker.fetch(new Request("https://bot" + path), env)).headers.get("content-type"), "image/webp", path);
   }

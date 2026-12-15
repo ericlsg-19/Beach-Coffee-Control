@@ -1,10 +1,9 @@
 // Makes the site's images (WebP) into public/site/, served by the worker at /site/<name>.webp.
-// hero.webp and bag.webp are the same pictures the bot already serves (/eventos, /web3), decoded from
-// its modules, so they aren't stored twice. The others come from design/. Run by `npm run dev` and `npm run build`.
+// hero.webp is the picture the bot already serves at /eventos, decoded from its module, so it isn't stored
+// twice. The others come from design/ (the bag is the neutral one, not the Island DAO edition of /web3). Run by `npm run dev` and `npm run build`.
 import sharp from "sharp";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { EVENTS_HERO_WEBP } from "../../telegram-bot/src/eventshero.js";
-import { WEB3_BAG_WEBP } from "../../telegram-bot/src/web3bag.js";
 
 const root = new URL("../../", import.meta.url);
 const out = new URL("../public/site/", import.meta.url);
@@ -12,7 +11,8 @@ mkdirSync(out, { recursive: true });
 const cup = new URL("design/facebook/photo-cup.jpg", root).pathname; // 2048 × 1152
 
 writeFileSync(new URL("hero.webp", out), Buffer.from(EVENTS_HERO_WEBP, "base64"));
-writeFileSync(new URL("bag.webp", out), Buffer.from(WEB3_BAG_WEBP, "base64"));
+await sharp(new URL("design/sticker/bag-mockup-neutral-transparent.png", root).pathname)
+  .resize({ width: 600 }).webp({ quality: 80, alphaQuality: 90 }).toFile(new URL("bag.webp", out).pathname);
 
 // Crops of the cup photo: the phone hero (portrait) and the three cards of "Do grão à xícara".
 const crops = {

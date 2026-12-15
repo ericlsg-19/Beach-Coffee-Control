@@ -1,6 +1,6 @@
 // Copies the built site (dist/index.html) and its own images (public/site/*.webp) into the worker:
 // telegram-bot/src/site-html.js (GET /) and telegram-bot/src/site-images.js (/site/<name>.webp).
-// hero.webp and bag.webp aren't copied: the worker serves them from eventshero.js and web3bag.js.
+// hero.webp isn't copied: the worker serves it from eventshero.js.
 // Run by `npm run build`.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
@@ -10,7 +10,7 @@ writeFileSync(new URL("site-html.js", bot),
   `// Generated from site/ (npm run build) by site/scripts/sync.mjs. Do not edit by hand.\nexport const SITE_HTML = ${JSON.stringify(html)};\n`);
 
 const dir = new URL("../public/site/", import.meta.url);
-const shared = ["hero.webp", "bag.webp"];
+const shared = ["hero.webp"];
 const images = {};
 for (const f of readdirSync(dir).filter(f => f.endsWith(".webp") && !shared.includes(f)).sort()) {
   images[f.replace(/\.webp$/, "")] = readFileSync(new URL(f, dir)).toString("base64");
