@@ -1,5 +1,5 @@
 // /eventos: one page to sell the coffee bar for weddings, birthdays and private events (Portuguese,
-// for Instagram). A quick estimate from the event type, guests and hours, then the request goes out as a
+// for Instagram). A quick estimate from the event type, guests, days and hours a day, then the request goes out as a
 // ready-made WhatsApp message, or is copied for an Instagram DM.
 import { WORDMARK_SVG } from "./wordmark.js";
 
@@ -10,9 +10,11 @@ export const CONTACT = { whatsapp: "5548998300443", instagram: "beachcoffee.co" 
 // Cost basis measured at Island DAO (Oct 2026): R$ 2.14 per drink in supplies, R$ 60/h of the barista's
 // time, R$ 40 travel in Floripa. perGuest assumes 1.5 drinks per guest: check it after the first event.
 export const PRICING = {
-  base: 500,          // set-up and travel in Floripa: the same for 2 h or 5 h, so hours don't scale it
-  perGuest: 15,       // per guest, for a 3-hour service
-  hours: { 2: 0.85, 3: 1, 4: 1.15, 5: 1.3 },   // applied to the per-guest part only
+  base: 500,          // set-up and travel in Floripa: once per event, so neither hours nor days scale it
+  perGuest: 15,       // per guest, for a 3-hour service on one day
+  hours: { 2: 0.85, 3: 1, 4: 1.15, 5: 1.3, 6: 1.45, 8: 1.75 },   // hours a day, applied to the per-guest part only
+  maxDays: 7,         // hackathons and conferences: the per-guest part repeats every day
+  longEvent: { days: 3, discount: 0.1 },   // from 3 days on, 10% off the per-guest part (set-up unchanged)
   minimum: 1500,
   favor: 50,          // per 250 g bag of coffee as a party favor (lembrancinha)
   range: 0.1,
@@ -22,13 +24,15 @@ const EVENT_TYPES = [
   ["casamento", "Casamento"],
   ["aniversario", "Aniversário"],
   ["corporativo", "Corporativo"],
+  ["hackathon", "Hackathon ou conferência"],
   ["outro", "Outro evento"],
 ];
 
 // The estimate the page shows (same formula as the page's script), for tests and checks.
-export function estimate({ guests, hours, favors = 0 }) {
+export function estimate({ guests, hours, days = 1, favors = 0 }) {
   const p = PRICING;
-  const total = Math.max(p.minimum, p.base + p.perGuest * guests * p.hours[hours]) + favors * p.favor;
+  const off = days >= p.longEvent.days ? 1 - p.longEvent.discount : 1;
+  const total = Math.max(p.minimum, p.base + p.perGuest * guests * p.hours[hours] * days * off) + favors * p.favor;
   const round50 = n => Math.round(n / 50) * 50;
   return { total, low: round50(total * (1 - p.range)), high: round50(total * (1 + p.range)) };
 }
@@ -110,7 +114,13 @@ const PAGE = String.raw`<!doctype html>
   .types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .types button, .hours button { border: 1.5px solid var(--line); background: rgba(8,15,13,.5); color: var(--cream); border-radius: 16px; padding: 14px 10px; font: 600 15px/1.2 Figtree; cursor: pointer; }
   .types button.on, .hours button.on { border-color: var(--gold); background: linear-gradient(180deg, #ecc489, var(--gold-2)); color: #1d1407; }
-  .hours { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .types button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .days { display: flex; align-items: center; gap: 12px; }
+  .days button { width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid var(--line); background: rgba(8,15,13,.5); color: var(--gold); font: 600 24px/1 Figtree; cursor: pointer; }
+  .days button:disabled { opacity: .35; cursor: default; }
+  .days output { min-width: 110px; text-align: center; font: 700 30px/1 "Cormorant Garamond", serif; color: var(--gold); }
+  .hint { margin: 8px 0 0; font-size: 13px; color: var(--faint); }
   .guests { display: flex; align-items: center; gap: 14px; }
   .guests input[type=range] { flex: 1; accent-color: var(--gold); height: 28px; }
   .guests output { min-width: 64px; text-align: right; font: 700 30px/1 "Cormorant Garamond", serif; color: var(--gold); }
@@ -234,7 +244,7 @@ const PAGE = String.raw`<!doctype html>
     <div>
       <p class="eyebrow">Orçamento em 30 segundos</p>
       <h2>Simule o seu orçamento</h2>
-      <p class="sub">Informe o tipo de evento, o número de convidados e a duração do serviço. A estimativa aparece na hora e pode ser enviada pelo WhatsApp para confirmarmos a data.</p>
+      <p class="sub">Informe o tipo de evento, o número de convidados, os dias e as horas por dia. A estimativa aparece na hora e pode ser enviada pelo WhatsApp para confirmarmos a data.</p>
     </div>
     <form class="sim" id="sim" onsubmit="return false">
       <div class="field">
@@ -246,16 +256,18 @@ const PAGE = String.raw`<!doctype html>
         <div class="guests"><input type="range" id="guests" min="20" max="300" step="10" value="100"><output id="guestsOut">100</output></div>
       </div>
       <div class="field">
-        <span class="label">Duração do serviço</span>
+        <span class="label">Dias de evento</span>
+        <div class="days"><button type="button" id="daysMinus" aria-label="Menos um dia">−</button><output id="daysOut">1 dia</output><button type="button" id="daysPlus" aria-label="Mais um dia">+</button></div>
+        <p class="hint">Hackathons, conferências e feiras podem ter vários dias. A partir de 3 dias, 10% de desconto.</p>
+      </div>
+      <div class="field">
+        <span class="label">Horas por dia</span>
         <div class="hours" id="hours"></div>
       </div>
       <div class="row2">
         <div class="field"><label for="date">Data</label><input type="date" id="date"></div>
         <div class="field"><label for="city">Local</label><input type="text" id="city" placeholder="Florianópolis"></div>
       </div>
-      <label class="check"><input type="checkbox" id="favors"><span><b>Lembrancinhas</b><small>Pacotes de café especial de 250 g para os convidados, sob encomenda.</small></span></label>
-      <div class="field" id="favorsQtyWrap" hidden><label for="favorsQty">Quantidade de pacotes</label><input type="number" id="favorsQty" min="10" step="10" value="50"></div>
-      <label class="check"><input type="checkbox" id="milk"><span><b>Leite sem lactose ou vegetal</b><small>Custo adicional, confirmado na proposta.</small></span></label>
       <div class="result">
         <div class="k">Estimativa</div>
         <div class="v" id="estimate">R$ –</div>
@@ -275,7 +287,7 @@ const PAGE = String.raw`<!doctype html>
     <p class="eyebrow">Passo a passo</p>
     <h2>Como funciona</h2>
     <div class="steps" style="margin-top:22px">
-      <div class="card"><div><h3>Simulação</h3><p>Escolha o tipo de evento, o número de convidados e a duração.</p></div></div>
+      <div class="card"><div><h3>Simulação</h3><p>Escolha o tipo de evento, o número de convidados, os dias e as horas por dia.</p></div></div>
       <div class="card"><div><h3>Solicitação</h3><p>Envie o pedido pelo WhatsApp, já com todos os detalhes.</p></div></div>
       <div class="card"><div><h3>Proposta e reserva</h3><p>Confirmamos a disponibilidade e enviamos a proposta final. A data fica reservada com o pagamento de 50% do valor.</p></div></div>
       <div class="card"><div><h3>O evento</h3><p>No dia, montamos o bar e servimos durante todo o período contratado. Os 50% restantes são pagos ao final do evento.</p></div></div>
@@ -314,21 +326,23 @@ const PAGE = String.raw`<!doctype html>
   const $ = id => document.getElementById(id);
   const brl = n => "R$ " + Math.round(n).toLocaleString("pt-BR");
   const round50 = n => Math.round(n / 50) * 50;
-  const state = { type: "casamento", guests: 100, hours: 3 };
+  const state = { type: "casamento", guests: 100, hours: 3, days: 1 };
   const typeName = id => (C.types.find(t => t[0] === id) || [, "Evento"])[1];
-  const hoursText = h => h === 5 ? "5 horas ou mais" : h + " horas";
+  const hoursText = h => h + " horas";
+  const daysText = d => d === 1 ? "1 dia" : d + " dias";
+  const durationText = () => state.days === 1 ? hoursText(state.hours) : daysText(state.days) + " de " + hoursText(state.hours);
   const wa = text => "https://wa.me/" + C.contact.whatsapp + "?text=" + encodeURIComponent(text);
 
   $("types").innerHTML = C.types.map(t => '<button type="button" data-type="' + t[0] + '">' + t[1] + "</button>").join("");
-  $("hours").innerHTML = Object.keys(C.pricing.hours).map(h => '<button type="button" data-hours="' + h + '">' + h + (h === "5" ? "h+" : "h") + "</button>").join("");
+  $("hours").innerHTML = Object.keys(C.pricing.hours).map(h => '<button type="button" data-hours="' + h + '">' + h + "h</button>").join("");
 
-  // Set-up and travel are fixed; the hours only scale the per-guest part.
+  // Set-up and travel are fixed (once per event); the hours a day and the days scale the per-guest part,
+  // with 10% off it from 3 days on. Party favors and lactose-free or plant milk are agreed in the chat.
   function estimate() {
     const p = C.pricing;
-    const favors = $("favors").checked ? Math.max(0, Number($("favorsQty").value) || 0) : 0;
-    const service = Math.max(p.minimum, p.base + p.perGuest * state.guests * p.hours[state.hours]);
-    const total = service + favors * p.favor;
-    return { favors, low: round50(total * (1 - p.range)), high: round50(total * (1 + p.range)) };
+    const discount = state.days >= p.longEvent.days;
+    const total = Math.max(p.minimum, p.base + p.perGuest * state.guests * p.hours[state.hours] * state.days * (discount ? 1 - p.longEvent.discount : 1));
+    return { discount, low: round50(total * (1 - p.range)), high: round50(total * (1 + p.range)) };
   }
   function message(e) {
     const d = $("date").value ? $("date").value.split("-").reverse().join("/") : "a definir";
@@ -338,30 +352,32 @@ const PAGE = String.raw`<!doctype html>
       "Evento: " + typeName(state.type),
       "Data: " + d,
       "Local: " + ($("city").value.trim() || "a definir"),
-      "Convidados: " + state.guests,
-      "Duração: " + hoursText(state.hours),
+      "Convidados: " + state.guests + (state.days > 1 ? " por dia" : ""),
+      "Duração: " + durationText(),
     ];
-    if (e.favors) lines.push("Lembrancinhas: " + e.favors + " pacotes de 250 g");
-    if ($("milk").checked) lines.push("Leite sem lactose ou vegetal: sim");
-    lines.push("", "Estimativa do site: " + brl(e.low) + " a " + brl(e.high));
+    lines.push("", "Estimativa do site: " + brl(e.low) + " a " + brl(e.high) + (e.discount ? " (com 10% de desconto a partir de 3 dias)" : ""));
     return lines.join("\n");
   }
   function render() {
     document.querySelectorAll("[data-type]").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
     document.querySelectorAll("[data-hours]").forEach(b => b.classList.toggle("on", Number(b.dataset.hours) === state.hours));
     $("guestsOut").textContent = state.guests;
-    $("favorsQtyWrap").hidden = !$("favors").checked;
     const e = estimate();
     $("estimate").textContent = brl(e.low) + " – " + brl(e.high);
-    $("estimateNote").textContent = typeName(state.type) + " · " + state.guests + " convidados · " + hoursText(state.hours) +
-      (e.favors ? " · " + e.favors + " lembrancinhas" : "") + ($("milk").checked ? " · leite sem lactose ou vegetal à parte" : "");
+    $("daysOut").textContent = daysText(state.days);
+    $("daysMinus").disabled = state.days <= 1;
+    $("daysPlus").disabled = state.days >= C.pricing.maxDays;
+    $("estimateNote").textContent = typeName(state.type) + " · " + state.guests + " convidados" + (state.days > 1 ? " por dia" : "") + " · " + durationText() +
+      (e.discount ? " · 10% de desconto a partir de 3 dias" : "");
     $("sendWa").href = wa(message(e));
   }
 
   $("types").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (b) { state.type = b.dataset.type; render(); } });
   $("hours").addEventListener("click", e => { const b = e.target.closest("[data-hours]"); if (b) { state.hours = Number(b.dataset.hours); render(); } });
   $("guests").addEventListener("input", e => { state.guests = Number(e.target.value); render(); });
-  ["date", "city", "favors", "favorsQty", "milk"].forEach(id => $(id).addEventListener("input", render));
+  $("daysMinus").addEventListener("click", () => { state.days = Math.max(1, state.days - 1); render(); });
+  $("daysPlus").addEventListener("click", () => { state.days = Math.min(C.pricing.maxDays, state.days + 1); render(); });
+  ["date", "city"].forEach(id => $(id).addEventListener("input", render));
 
   // Instagram can't take a prefilled message: copy it, then open the DM.
   const toast = t => { $("toast").textContent = t; $("toast").classList.add("on"); setTimeout(() => $("toast").classList.remove("on"), 2600); };
