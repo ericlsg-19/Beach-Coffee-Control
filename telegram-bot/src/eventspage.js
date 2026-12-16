@@ -14,6 +14,7 @@ export const PRICING = {
   perGuest: 15,       // per guest, for a 3-hour service on one day
   hours: { 2: 0.85, 3: 1, 4: 1.15, 5: 1.3, 6: 1.45, 8: 1.75 },   // hours a day, applied to the per-guest part only
   maxDays: 30,        // hackathons and conferences: the per-guest part repeats every day
+  quoteGuests: 300,  // the top of the slider reads "300+": big events get a personalized quote too
   quoteDays: 4,       // from 4 days on no number: a personalized quote in the chat (a real one: 20 days, 40 people, R$ 16k)
   longEvent: { days: 3, discount: 0.1 },   // from 3 days on, 10% off the per-guest part (set-up unchanged)
   minimum: 1500,
@@ -35,7 +36,8 @@ export function estimate({ guests, hours, days = 1, favors = 0 }) {
   const off = days >= p.longEvent.days ? 1 - p.longEvent.discount : 1;
   const total = Math.max(p.minimum, p.base + p.perGuest * guests * p.hours[hours] * days * off) + favors * p.favor;
   const round50 = n => Math.round(n / 50) * 50;
-  return { total, low: round50(total * (1 - p.range)), high: round50(total * (1 + p.range)), custom: days >= p.quoteDays };
+  return { total, low: Math.max(p.minimum, round50(total * (1 - p.range))), high: round50(total * (1 + p.range)),
+    custom: days >= p.quoteDays || guests >= p.quoteGuests };
 }
 
 export function eventsHtml() {
@@ -50,9 +52,9 @@ const PAGE = String.raw`<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coffee bar para eventos · Beach Coffee Co.</title>
-<meta name="description" content="Coffee bar de café especial para casamentos, aniversários e eventos corporativos em Florianópolis. Simule o orçamento e fale com a gente pelo WhatsApp.">
+<meta name="description" content="Coffee bar de café especial para casamentos, eventos corporativos e conferências em Florianópolis e região. Simule o orçamento e receba a proposta pelo WhatsApp.">
 <meta property="og:title" content="Coffee bar para eventos · Beach Coffee Co.">
-<meta property="og:description" content="Café especial, barista e estrutura completa para casamentos, aniversários e eventos corporativos em Florianópolis.">
+<meta property="og:description" content="Café especial, barista e estrutura completa para casamentos, eventos corporativos e conferências em Florianópolis e região.">
 <meta name="theme-color" content="#0b1613">
 <meta property="og:image" content="https://drinkbeachcoffee.com/eventos/hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,6 +142,7 @@ const PAGE = String.raw`<!doctype html>
   .result p { margin: 0; color: var(--muted); font-size: 14px; }
   .send { display: grid; gap: 10px; }
   .note { font-size: 13px; color: var(--faint); text-align: center; margin: 0; }
+  .iglink { display: block; margin: 0 auto; padding: 6px 10px; background: none; border: 0; color: var(--muted); font: 500 14px/1.4 Figtree, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(227,184,119,.4); cursor: pointer; }
   .steps { counter-reset: s; display: grid; gap: 12px; }
   .steps .card { display: flex; gap: 16px; align-items: flex-start; }
   .steps .card::before { counter-increment: s; content: counter(s); flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
@@ -195,8 +198,8 @@ const PAGE = String.raw`<!doctype html>
     </header>
     <div class="hero">
       <p class="eyebrow">Coffee bar para eventos · Florianópolis</p>
-      <h1>Café especial no seu <em>grande dia</em></h1>
-      <p class="lead">Coffee bar completo para casamentos, aniversários e eventos corporativos. Levamos barista, máquina de espresso e café especial, e cuidamos de tudo, da montagem ao último café.</p>
+      <h1>Coffee bar de café especial para o seu <em>evento</em></h1>
+      <p class="lead">Casamentos, eventos corporativos, conferências e celebrações em Florianópolis e região. Levamos barista, máquina de espresso profissional e café especial, e cuidamos de toda a operação, da montagem ao último café.</p>
       <div class="ctas">
         <a class="btn primary" href="#orcamento">Simular orçamento</a>
         <a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>Falar pelo WhatsApp</a>
@@ -213,12 +216,13 @@ const PAGE = String.raw`<!doctype html>
 <section>
   <div class="wrap">
     <p class="eyebrow">Eventos que atendemos</p>
-    <h2>Um coffee bar à altura da sua celebração</h2>
-    <p class="sub">Montamos, servimos e desmontamos. O serviço pode acompanhar a recepção, o pós-jantar ou a festa inteira.</p>
-    <div class="grid three">
-      <div class="card"><div class="rule"></div><h3>Casamentos</h3><p>Espresso, cappuccino e bebidas geladas para acompanhar a recepção, o bolo e a pista de dança.</p></div>
-      <div class="card"><div class="rule"></div><h3>Aniversários</h3><p>Um bar de café especial que se adapta ao tema e ao estilo da festa, dos 15 aos 80 anos.</p></div>
-      <div class="card"><div class="rule"></div><h3>Corporativos</h3><p>Lançamentos, workshops e confraternizações, com café de qualidade do início ao fim.</p></div>
+    <h2>Um coffee bar à altura do seu evento</h2>
+    <p class="sub">Montamos, servimos e desmontamos. O serviço pode acompanhar a recepção, os intervalos de uma programação ou o evento inteiro.</p>
+    <div class="grid two">
+      <div class="card"><div class="rule"></div><h3>Casamentos</h3><p>Espresso, cappuccino e bebidas geladas para receber os convidados e acompanhar a recepção, o bolo e a festa.</p></div>
+      <div class="card"><div class="rule"></div><h3>Corporativos</h3><p>Lançamentos, convenções, workshops e confraternizações, com um café à altura da sua marca.</p></div>
+      <div class="card"><div class="rule"></div><h3>Conferências e hackathons</h3><p>Eventos de vários dias, com serviço contínuo para centenas de participantes. Foi assim que servimos mais de 2 mil cafés em um mês.</p></div>
+      <div class="card"><div class="rule"></div><h3>Aniversários e celebrações</h3><p>Um bar de café especial que acompanha o estilo da festa, do brinde ao último pedaço de bolo.</p></div>
     </div>
   </div>
 </section>
@@ -234,7 +238,7 @@ const PAGE = String.raw`<!doctype html>
     <div class="card" style="margin-top:12px">
       <div class="rule"></div>
       <h3>Cardápio</h3>
-      <p>Bebidas quentes e geladas, preparadas com leite integral. Leite sem lactose ou vegetal disponível com custo adicional.</p>
+      <p>14 bebidas quentes e geladas, preparadas na hora. O cardápio pode ser ajustado ao perfil do evento.</p>
       <div class="menu"><span>Espresso</span><span>Espresso duplo</span><span>Americano</span><span>Carioca</span><span>Cappuccino</span><span>Latte</span><span>Flat white</span><span>Mocha</span><span>Chocolate quente</span><span>Matcha latte</span><span>Matcha gelado</span><span>Latte gelado</span><span>Café gelado</span><span>Freddo espresso</span></div>
     </div>
   </div>
@@ -276,7 +280,7 @@ const PAGE = String.raw`<!doctype html>
       </div>
       <div class="send">
         <a class="btn wa full" id="sendWa" href="#" target="_blank" rel="noopener">Solicitar orçamento pelo WhatsApp</a>
-        <button class="btn ghost full" id="sendIg" type="button">Prefiro o Instagram</button>
+        <button class="iglink" id="sendIg" type="button">ou envie pelo Instagram</button>
         <p class="note">Valor aproximado. O orçamento final é confirmado na conversa, de acordo com a data e o local. Pagamento: 50% na reserva e 50% ao final do evento.</p>
       </div>
     </form>
@@ -301,12 +305,13 @@ const PAGE = String.raw`<!doctype html>
     <p class="eyebrow">Dúvidas</p>
     <h2>Perguntas frequentes</h2>
     <div style="margin-top:22px">
-      <details><summary>O que é necessário no local?</summary><p>Precisamos de um ponto de energia próximo ao local do bar.</p></details>
-      <details><summary>Vocês atendem fora de Florianópolis?</summary><p>Atendemos Florianópolis e região. Para outras cidades, o deslocamento é incluído no orçamento.</p></details>
-      <details><summary>Há opção de leite sem lactose ou vegetal?</summary><p>Todas as bebidas são preparadas com leite integral. Leite sem lactose ou vegetal pode ser incluído, com custo adicional.</p></details>
-      <details><summary>Como funcionam as lembrancinhas?</summary><p>São pacotes de 250 g de café especial, feitos sob encomenda. Informe a quantidade na sua solicitação para garantirmos a produção a tempo.</p></details>
-      <details><summary>Como funciona o pagamento?</summary><p>50% do valor na reserva da data e 50% ao final do evento.</p></details>
-      <details><summary>Com quanta antecedência devo reservar?</summary><p>Recomendamos reservar o quanto antes, principalmente para sábados e datas de alta temporada. Envie a data e confirmamos a disponibilidade.</p></details>
+      <details><summary>Como funciona a contratação?</summary><p>Depois da simulação, você envia os detalhes pelo WhatsApp. Confirmamos a disponibilidade da data e enviamos a proposta final. Pagamento: 50% do valor na reserva da data e 50% ao final do evento.</p></details>
+      <details><summary>Atendem eventos grandes ou de vários dias?</summary><p>Sim. Já servimos mais de 2 mil cafés em um mês em um evento internacional em Florianópolis. Para eventos de 4 dias ou mais, ou com mais de 300 convidados por dia, montamos uma proposta sob medida.</p></details>
+      <details><summary>O que é necessário no local?</summary><p>Apenas um ponto de energia próximo ao bar. Levamos todo o restante e cuidamos da montagem e da desmontagem.</p></details>
+      <details><summary>O cardápio pode ser personalizado?</summary><p>Sim. Ajustamos as bebidas ao perfil do evento e dos convidados, inclusive com opções sem lactose e vegetais, combinadas na proposta.</p></details>
+      <details><summary>Oferecem brindes para os convidados?</summary><p>Sim: pacotes de 250 g do nosso café especial, produzidos sob encomenda. Informe a quantidade na solicitação para garantirmos a produção a tempo.</p></details>
+      <details><summary>Atendem fora de Florianópolis?</summary><p>Atendemos Florianópolis e região. Para outras cidades, o deslocamento é incluído no orçamento.</p></details>
+      <details><summary>Com quanta antecedência devo reservar?</summary><p>O quanto antes, principalmente para sábados e datas de alta temporada. Envie a data e confirmamos a disponibilidade.</p></details>
     </div>
   </div>
 </section>
@@ -330,6 +335,7 @@ const PAGE = String.raw`<!doctype html>
   const state = { type: "casamento", guests: 100, hours: 3, days: 1 };
   const typeName = id => (C.types.find(t => t[0] === id) || [, "Evento"])[1];
   const hoursText = h => h + " horas";
+  const guestsText = () => state.guests >= C.pricing.quoteGuests ? "mais de " + C.pricing.quoteGuests : String(state.guests);
   const daysText = d => d === 1 ? "1 dia" : d + " dias";
   const durationText = () => state.days === 1 ? hoursText(state.hours) : daysText(state.days) + " de " + hoursText(state.hours);
   const wa = text => "https://wa.me/" + C.contact.whatsapp + "?text=" + encodeURIComponent(text);
@@ -345,7 +351,7 @@ const PAGE = String.raw`<!doctype html>
     const p = C.pricing;
     const discount = state.days >= p.longEvent.days;
     const total = Math.max(p.minimum, p.base + p.perGuest * state.guests * p.hours[state.hours] * state.days * (discount ? 1 - p.longEvent.discount : 1));
-    return { discount, custom: state.days >= p.quoteDays, low: round50(total * (1 - p.range)), high: round50(total * (1 + p.range)) };
+    return { discount, custom: state.days >= p.quoteDays || state.guests >= p.quoteGuests, low: Math.max(p.minimum, round50(total * (1 - p.range))), high: round50(total * (1 + p.range)) };
   }
   function message(e) {
     const d = $("date").value ? $("date").value.split("-").reverse().join("/") : "a definir";
@@ -355,17 +361,17 @@ const PAGE = String.raw`<!doctype html>
       "Evento: " + typeName(state.type),
       "Data: " + d,
       "Local: " + ($("city").value.trim() || "a definir"),
-      "Convidados: " + state.guests + (state.days > 1 ? " por dia" : ""),
+      "Convidados: " + guestsText() + (state.days > 1 ? " por dia" : ""),
       "Duração: " + durationText(),
     ];
-    lines.push("", e.custom ? "Gostaria de um orçamento personalizado para um evento de vários dias."
+    lines.push("", e.custom ? "Gostaria de um orçamento personalizado."
       : "Valor aproximado do site: a partir de " + brl(e.low) + (e.discount ? " (com 10% de desconto em 3 dias)" : ""));
     return lines.join("\n");
   }
   function render() {
     document.querySelectorAll("[data-type]").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
     document.querySelectorAll("[data-hours]").forEach(b => b.classList.toggle("on", Number(b.dataset.hours) === state.hours));
-    $("guestsOut").textContent = state.guests;
+    $("guestsOut").textContent = state.guests >= C.pricing.quoteGuests ? C.pricing.quoteGuests + "+" : state.guests;
     const e = estimate();
     $("estimateK").textContent = e.custom ? "Orçamento personalizado" : "Valor aproximado";
     $("estimate").textContent = e.custom ? "Sob consulta" : "a partir de " + brl(e.low);
@@ -374,8 +380,8 @@ const PAGE = String.raw`<!doctype html>
     $("daysMinus").disabled = state.days <= 1;
     $("daysPlus").disabled = state.days >= C.pricing.maxDays;
     $("estimateNote").textContent = e.custom
-      ? "Para eventos de " + C.pricing.quoteDays + " dias ou mais, montamos uma proposta sob medida, com valor por dia mais baixo. " + typeName(state.type) + " · " + state.guests + " convidados por dia · " + durationText() + "."
-      : typeName(state.type) + " · " + state.guests + " convidados" + (state.days > 1 ? " por dia" : "") + " · " + durationText() + (e.discount ? " · 10% de desconto em 3 dias" : "");
+      ? (state.days >= C.pricing.quoteDays ? "Para eventos de " + C.pricing.quoteDays + " dias ou mais, montamos uma proposta sob medida, com valor por dia mais baixo. " : "Para mais de " + C.pricing.quoteGuests + " convidados, montamos uma proposta sob medida, com a equipe dimensionada para o evento. ") + typeName(state.type) + " · " + guestsText() + " convidados" + (state.days > 1 ? " por dia" : "") + " · " + durationText() + "."
+      : typeName(state.type) + " · " + guestsText() + " convidados" + (state.days > 1 ? " por dia" : "") + " · " + durationText() + (e.discount ? " · 10% de desconto em 3 dias" : "");
     $("sendWa").href = wa(message(e));
   }
 

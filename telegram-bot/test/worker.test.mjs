@@ -1500,3 +1500,19 @@ test("home page doesn't touch the bot: POST / is still the webhook; /panel, /app
   const hook = await worker.fetch(new Request(old + "/", { method: "POST", headers: { "X-Telegram-Bot-Api-Secret-Token": "s" }, body: JSON.stringify(msg(ANA, "/start")) }), env);
   assert.equal(await hook.text(), "ok");
 });
+
+test("/eventos reads like a professional proposal: no price under the minimum, 300+ guests and 4+ days get a personalized quote, straight to the simulator from the home page", async () => {
+  const { env } = setup();
+  const { estimate, PRICING } = await import("../src/eventspage.js");
+  for (const guests of [20, 40, 60]) assert.ok(estimate({ guests, hours: 2 }).low >= PRICING.minimum, `${guests} guests`);
+  assert.equal(estimate({ guests: 100, hours: 3 }).low, 1800);
+  assert.equal(estimate({ guests: 300, hours: 3 }).custom, true);
+  assert.equal(estimate({ guests: 290, hours: 3 }).custom, false);
+  const html = await (await worker.fetch(new Request("https://bot/eventos"), env)).text();
+  assert.match(html, /"quoteGuests":300/);
+  assert.match(html, /Conferências e hackathons/);
+  assert.match(html, /Como funciona a contratação\?/);
+  assert.doesNotMatch(html, /Há opção de leite|grande dia|Prefiro o Instagram/);
+  const home = await (await worker.fetch(new Request("https://bot/"), env)).text();
+  assert.ok((home.match(/\/eventos#orcamento/g) || []).length >= 2, "the home page's quote buttons open the simulator");
+});

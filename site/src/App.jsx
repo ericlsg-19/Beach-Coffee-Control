@@ -105,7 +105,7 @@ function Nav() {
             <li><a className="transition-opacity hover:opacity-70" href="#eventos">Eventos</a></li>
             <li><a className="transition-opacity hover:opacity-70" href="#loja">Loja</a></li>
           </ul>
-          <a href="/eventos" className="btn-ghost rounded-full px-4 py-2.5 text-[13px] font-semibold tracking-wide transition-transform duration-300 hover:-translate-y-0.5 md:px-5">
+          <a href="/eventos#orcamento" className="btn-ghost rounded-full px-4 py-2.5 text-[13px] font-semibold tracking-wide transition-transform duration-300 hover:-translate-y-0.5 md:px-5">
             Orçamento
           </a>
         </div>
@@ -258,7 +258,7 @@ function Events() {
             </p>
           </div>
           <div data-reveal className="mt-12 flex flex-col gap-3 sm:flex-row">
-            <a href="/eventos" className="btn-gold group inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-[15px] font-bold transition-transform duration-300 hover:-translate-y-0.5">
+            <a href="/eventos#orcamento" className="btn-gold group inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-[15px] font-bold transition-transform duration-300 hover:-translate-y-0.5">
               Simular orçamento
               <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
@@ -351,7 +351,7 @@ function Closing() {
           </MagneticButton>
         </div>
         <p data-reveal className="mt-8 text-[14px] text-faint">
-          {CONTACT.whatsappLabel} · <a className="underline decoration-gold/30 underline-offset-4 transition-opacity hover:opacity-70" href="/eventos">ou simule o orçamento</a>
+          {CONTACT.whatsappLabel} · <a className="underline decoration-gold/30 underline-offset-4 transition-opacity hover:opacity-70" href="/eventos#orcamento">ou simule o orçamento</a>
         </p>
       </div>
     </section>
