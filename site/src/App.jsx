@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "./motion.js";
+import { gsap, ScrollTrigger, useGSAP, MOTION_OK, REDUCE } from "./motion.js";
 import { WORDMARK, CONTACT, wa, DRINKS, ICONS, EVENT_TYPES, INCLUDED, PRODUCTS, CLOSING_MESSAGE } from "./data.js";
 import { ArrowIcon, CheckIcon, DrinkIcon, EVENT_MARKS, InstagramIcon, WhatsAppIcon } from "./icons.jsx";
 import Process from "./Process.jsx";
@@ -46,6 +46,22 @@ export default function App() {
       ScrollTrigger.batch(items, {
         start: "top 88%", once: true,
         onEnter: batch => gsap.to(batch, { y: 0, opacity: 1, duration: 1, ease: "power3.out", stagger: 0.08, overwrite: true }),
+      });
+    });
+
+    // Asked for less motion: nothing travels, but the page still unfolds with fades.
+    mm.add(REDUCE, () => {
+      gsap.timeline()
+        .from(".hero-photo", { opacity: 0, duration: 1.4 }, 0)
+        .from(".hero-word", { opacity: 0, duration: 0.8, stagger: 0.06 }, 0.3)
+        .from(".hero-fade, .hero-eyebrow, .hero-cue", { opacity: 0, duration: 0.8, stagger: 0.1 }, 0.8);
+      gsap.to(".hero-content", { opacity: 0, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "30% top", end: "80% top", scrub: true } });
+      const items = gsap.utils.toArray("[data-reveal]");
+      gsap.set(items, { opacity: 0 });
+      ScrollTrigger.batch(items, {
+        start: "top 90%", once: true,
+        onEnter: batch => gsap.to(batch, { opacity: 1, duration: 0.9, ease: "power1.out", stagger: 0.08, overwrite: true }),
       });
     });
 
