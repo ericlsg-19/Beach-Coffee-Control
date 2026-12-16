@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export { gsap, ScrollTrigger, useGSAP };
 
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
-const REDUCE = "(prefers-reduced-motion: reduce)";
+export const REDUCE = "(prefers-reduced-motion: reduce)";
 
 // True when the visitor asked the system for less motion. Follows changes live.
 export function useReducedMotion() {
