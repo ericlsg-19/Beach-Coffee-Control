@@ -17,7 +17,7 @@ export const PRICING = {
   quoteGuests: 300,  // the top of the slider reads "300+": big events get a personalized quote too
   quoteDays: 4,       // from 4 days on no number: a personalized quote in the chat (a real one: 20 days, 40 people, R$ 16k)
   longEvent: { days: 3, discount: 0.1 },   // from 3 days on, 10% off the per-guest part (set-up unchanged)
-  minimum: 1500,
+  minimum: 1200,       // the smallest event we take (Eric, 16/12): about 50 guests for 3 hours
   favor: 50,          // per 250 g bag of coffee as a party favor (lembrancinha)
   range: 0.1,
 };
@@ -258,7 +258,7 @@ const PAGE = String.raw`<!doctype html>
       </div>
       <div class="field">
         <label for="guests">Convidados</label>
-        <div class="guests"><input type="range" id="guests" min="20" max="300" step="10" value="100"><output id="guestsOut">100</output></div>
+        <div class="guests"><input type="range" id="guests" min="20" max="300" step="10" value="50"><output id="guestsOut">50</output></div>
       </div>
       <div class="field">
         <span class="label">Dias de evento</span>
@@ -332,7 +332,7 @@ const PAGE = String.raw`<!doctype html>
   const $ = id => document.getElementById(id);
   const brl = n => "R$ " + Math.round(n).toLocaleString("pt-BR");
   const round50 = n => Math.round(n / 50) * 50;
-  const state = { type: "casamento", guests: 100, hours: 3, days: 1 };
+  const state = { type: "casamento", guests: 50, hours: 3, days: 1 };
   const typeName = id => (C.types.find(t => t[0] === id) || [, "Evento"])[1];
   const hoursText = h => h + " horas";
   const guestsText = () => state.guests >= C.pricing.quoteGuests ? "mais de " + C.pricing.quoteGuests : String(state.guests);

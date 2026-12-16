@@ -427,11 +427,11 @@ test("/web3: the page for web3 organizers in English, its bag image, and a ready
   assert.equal(String.fromCharCode(...bytes.slice(8, 12)), "WEBP");
 });
 
-test("/eventos estimate: set-up fixed, hours scale the per-guest part, R$ 1,500 minimum, R$ 50 favors", async () => {
+test("/eventos estimate: set-up fixed, hours scale the per-guest part, R$ 1,200 minimum, R$ 50 favors", async () => {
   const { estimate } = await import("../src/eventspage.js");
   assert.deepEqual(estimate({ guests: 100, hours: 3 }), { total: 2000, low: 1800, high: 2200, custom: false });
   assert.equal(estimate({ guests: 100, hours: 5 }).total, 500 + 15 * 100 * 1.3);   // the R$ 500 isn't scaled
-  assert.equal(estimate({ guests: 20, hours: 2 }).total, 1500);                     // the minimum
+  assert.equal(estimate({ guests: 20, hours: 2 }).total, 1200);                     // the minimum
   assert.equal(estimate({ guests: 100, hours: 3, favors: 40 }).total, 2000 + 40 * 50);
 });
 
@@ -1405,7 +1405,7 @@ test("/eventos estimate over several days: set-up once, the per-guest part repea
   assert.equal(estimate({ guests: 100, hours: 3, days: 1 }).total, 2000);
   assert.equal(estimate({ guests: 100, hours: 8, days: 2 }).total, 500 + 15 * 100 * 1.75 * 2);   // 2 days of 8 h
   assert.equal(estimate({ guests: 100, hours: 4, days: 2 }).total, 500 + 15 * 100 * 1.15 * 2);   // 2 days of 4 h
-  assert.equal(estimate({ guests: 20, hours: 2, days: 2 }).total, 1500);                          // still the minimum
+  assert.equal(estimate({ guests: 20, hours: 2, days: 2 }).total, 1200);                          // still the minimum
   assert.equal(PRICING.maxDays, 30);
   // From 4 days on: no number, a personalized quote (a real 20-day event for 40 people was R$ 16k).
   assert.equal(estimate({ guests: 40, hours: 8, days: 20 }).custom, true);
@@ -1506,6 +1506,7 @@ test("/eventos reads like a professional proposal: no price under the minimum, 3
   const { estimate, PRICING } = await import("../src/eventspage.js");
   for (const guests of [20, 40, 60]) assert.ok(estimate({ guests, hours: 2 }).low >= PRICING.minimum, `${guests} guests`);
   assert.equal(estimate({ guests: 100, hours: 3 }).low, 1800);
+  assert.equal(estimate({ guests: 50, hours: 3 }).low, 1200);   // the page opens here: "a partir de R$ 1.200"
   assert.equal(estimate({ guests: 300, hours: 3 }).custom, true);
   assert.equal(estimate({ guests: 290, hours: 3 }).custom, false);
   const html = await (await worker.fetch(new Request("https://bot/eventos"), env)).text();
