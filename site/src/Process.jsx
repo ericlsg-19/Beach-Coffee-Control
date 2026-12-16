@@ -21,7 +21,7 @@ const Card = ({ step, className = "" }) => (
   <figure className={`overflow-hidden rounded-[26px] border border-gold/25 bg-ink-3 shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)] ${className}`}>
     <img src={step.img} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
     <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
-    <span className="absolute left-5 top-5 rounded-full border border-cream/25 bg-ink/40 px-3 py-1.5 font-serif text-[15px] italic text-cream backdrop-blur-sm">{step.n}</span>
+    <span className="absolute left-5 top-5 rounded-full border border-cream/25 bg-ink/70 px-3 py-1.5 font-serif text-[15px] italic text-cream">{step.n}</span>
     <figcaption className="absolute inset-x-5 bottom-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">{step.caption}</figcaption>
   </figure>
 );
@@ -85,8 +85,8 @@ function ProcessPinned({ soft = false }) {
           </div>
           <div className="order-1 md:order-2">
             <div className="mb-5 md:hidden"><Heading /></div>
-            <div className="p-stage relative mx-auto aspect-[4/5] w-[min(62vw,34svh)] md:w-[min(100%,460px,60svh)]">
-              {STEPS.map(s => <Card key={s.n} step={s} className="p-card absolute inset-0" />)}
+            <div className="p-stage relative mx-auto will-change-transform aspect-[4/5] w-[min(62vw,34svh)] md:w-[min(100%,460px,60svh)]">
+              {STEPS.map(s => <Card key={s.n} step={s} className="p-card absolute inset-0 will-change-transform" />)}
             </div>
           </div>
         </div>

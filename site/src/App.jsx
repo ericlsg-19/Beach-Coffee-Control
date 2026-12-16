@@ -95,7 +95,7 @@ export default function App() {
 function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="nav-bg pointer-events-none absolute inset-0 border-b border-gold/15 bg-ink/85 opacity-0 backdrop-blur-md" />
+      <div className="nav-bg pointer-events-none absolute inset-0 border-b border-gold/15 bg-ink/[0.94] opacity-0" />
       <nav className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-10" aria-label="Principal">
         <a href="#top" className="text-cream" aria-label="Beach Coffee Co., início"><Wordmark className="w-[104px] md:w-[124px]" /></a>
         <div className="flex items-center gap-7">
@@ -220,7 +220,7 @@ function Menu() {
               className="card-line group relative flex items-center gap-4 overflow-hidden rounded-[20px] px-4 py-4 transition-transform duration-500 ease-out hover:-translate-y-1 sm:block sm:rounded-[22px] sm:p-6 md:p-7">
               {/* Hover glow: only its opacity changes. */}
               <span className="pointer-events-none absolute inset-0 rounded-[inherit] border border-gold/50 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <span className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gold/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+              <span className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(closest-side,rgba(227,184,119,.16),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               <div className="flex shrink-0 items-start justify-between">
                 <span className="grid h-11 w-11 place-items-center rounded-full border border-gold/25 text-gold sm:h-12 sm:w-12">
                   <DrinkIcon paths={ICONS[d.id]} className="h-6 w-6" />
@@ -245,7 +245,7 @@ function Menu() {
 function Events() {
   return (
     <section id="eventos" className="relative overflow-hidden py-28 md:py-44">
-      <div className="pointer-events-none absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-gold/[0.07] blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(227,184,119,.13),rgba(227,184,119,.05)_55%,transparent)]" />
       <div className="mx-auto grid max-w-7xl gap-16 px-5 md:px-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
           <SectionHead eyebrow="Eventos" text="Montamos um coffee bar completo no seu evento e servimos café especial do primeiro ao último convidado. Você só aproveita.">
@@ -336,7 +336,7 @@ function Shop() {
 function Closing() {
   return (
     <section id="contato" className="relative overflow-hidden border-t border-gold/15 py-32 text-center md:py-48">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[640px] w-[900px] max-w-[160vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/[0.08] blur-3xl" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[640px] w-[900px] max-w-[160vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(227,184,119,.15),rgba(227,184,119,.07)_55%,transparent)]" />
       <div className="relative mx-auto max-w-4xl px-5">
         <p data-reveal className="eyebrow">Vamos conversar</p>
         <h2 data-reveal className="mt-7 text-[clamp(44px,8.5vw,104px)] leading-[0.96] text-cream">

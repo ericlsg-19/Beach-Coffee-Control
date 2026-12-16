@@ -36,9 +36,9 @@
   .rule { height: 1px; background: linear-gradient(90deg, transparent, rgba(227,184,119,.45), transparent); }
   .btn-gold { background: linear-gradient(180deg, #ecc78c, #d9a85f); color: #1a1209;
     box-shadow: 0 10px 30px -12px rgba(227,184,119,.55), inset 0 1px 0 rgba(255,255,255,.35); }
-  .btn-ghost { border: 1px solid rgba(246,231,210,.35); color: var(--color-cream); background: rgba(11,22,19,.25); backdrop-filter: blur(6px); }
+  .btn-ghost { border: 1px solid rgba(246,231,210,.35); color: var(--color-cream); background: rgba(11,22,19,.45); }
   .card-line { border: 1px solid rgba(227,184,119,.18); background: linear-gradient(180deg, rgba(237,213,185,.05), rgba(237,213,185,.015)); }
-  .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+  .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .035;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .outline-text { color: transparent; -webkit-text-stroke: 1px rgba(227,184,119,.75); }
 }
