@@ -1,6 +1,6 @@
 # Estado do projeto (para retomar numa conversa nova)
 
-Atualizado em 16/12/2026, bot e Âncora na **v1.20.0**, no domínio próprio **drinkbeachcoffee.com** (Solflare como carteira principal).
+Atualizado em 16/12/2026, bot e Âncora na **v1.20.1**, no domínio próprio **drinkbeachcoffee.com** (Solflare como carteira principal).
 
 ## O que existe e onde
 
@@ -10,7 +10,7 @@ Atualizado em 16/12/2026, bot e Âncora na **v1.20.0**, no domínio próprio **d
 | Página inicial (público geral, em português) | https://drinkbeachcoffee.com/ (só GET/HEAD `/`; o POST `/` continua sendo o webhook do Telegram). Código em `site/` (Vite + React + Tailwind + GSAP), `cd site && npm install && npm run build` gera `telegram-bot/src/site-html.js` e `site-images.js` (imagens em `/site/<nome>.webp`); `npm run dev` para ver local |
 | Mini app (pedido, ranking, Tip & Bag) | `/app` no Worker (`telegram-bot/src/miniapp.js`) |
 | Página de pagamento (QR impresso) | `/pay` e `/pay/<reference>` (`telegram-bot/src/paypage.js`, `pay.js`) |
-| Âncora, painel da barista | `/panel` no Worker (mesmo banco) e o artifact https://claude.ai/artifact/RxccubnthgDDg1zBeMppKZ (fonte `ancora/ancora.html`; republicado na v1.20.0). Abas: Order, Queue, Ranking (com **Top patrons** editável), Tips & bags, **Finance**, Summary |
+| Âncora, painel da barista | `/panel` no Worker (mesmo banco) e o artifact https://claude.ai/artifact/RxccubnthgDDg1zBeMppKZ (fonte `ancora/ancora.html`; republicado na v1.20.1). Abas: Order, Queue, Ranking (com **Top patrons** editável), Tips & bags, **Finance**, Summary |
 | Financeiro | Âncora → Finance (custos e entradas em R$ por dia, tips/pacotes/boosts em USDC convertidos) e `/finance` no bot; código `telegram-bot/src/finance.js`, tabela `finance_entries` |
 | Top patrons editável | Âncora → Ranking → Top patrons (creditar tips de fora do app, lançar tips à mão); código `telegram-bot/src/patrons.js`, tabela `patron_tips` |
 | Guia de todas as funções (clientes e equipe) | https://drinkbeachcoffee.com/guide (`telegram-bot/src/guidepage.js`); link no `/help`, no app ("How it works") e no Âncora |
@@ -81,6 +81,7 @@ Atualizado em 16/12/2026, bot e Âncora na **v1.20.0**, no domínio próprio **d
 - 16/12: v1.20.0 no ar: **página inicial** em https://drinkbeachcoffee.com/ (antes a raiz só dizia "bot is running"). Em português, sem cripto/Telegram: hero com a foto da xícara, Sobre, "Do grão à xícara" (3 passos fixos na rolagem), Cardápio (as 14 bebidas do bot, mesma ordem), Eventos (tudo incluso, "2 mil+ cafés", botão para o simulador `/eventos`, sem preços), faixa "CAFÉ ESPECIAL · EVENTOS · BARISTA · FLORIANÓPOLIS", Loja (pacote e camiseta, encomenda pelo WhatsApp, espaço para mais itens), fechamento com WhatsApp (48) 99830-0443 e rodapé com Instagram, `/privacy`, `/terms` e "Eventos web3 →". Respeita reduzir movimento. Na loja, **rótulo neutro do pacote** (sem Island DAO: `design/templates/bag-neutral.mjs`, `design/sticker/beach-coffee-sticker-cafe-especial-80x110.png`) e **foto de produto da camiseta** desenhada em código, escura com estampa bege, frente e costas (`design/templates/shirt-product.mjs`, `design/shirt/product-*.png`). Âncora (artifact) republicado na v1.20.0. Testes novos: GET `/` serve o site e o webhook, `/panel`, `/app`, `/pay`, `/eventos` e `/health` continuam iguais. O host `drinkbeachcoffee.com` foi liberado no ambiente para conferir o site ao vivo.
 - 16/12: página inicial com **"reduzir movimento"** ligado no aparelho (iPhone: Ajustes → Acessibilidade → Movimento): antes ficava toda parada; agora aparece com fades e o "Do grão à xícara" continua preso na tela trocando os passos, só sem deslocar, crescer ou girar (a faixa de palavras fica parada). Sem mudança de versão.
 - 16/12: página inicial mais leve na rolagem (o Eric sentiu travar no MacBook): sem desfoque na barra do topo, sem mistura na textura do hero, brilhos em degradê em vez de círculos borrados; mesmo visual, ~45% menos trabalho de desenho ao rolar. Sem mudança de versão.
+- 16/12: v1.20.1 no ar: `/eventos` com tom de proposta profissional (abertura para casamentos, corporativos e conferências, não só "grande dia"; cartão "Conferências e hackathons" com os 2 mil cafés; perguntas frequentes de contratação, sem a pergunta do leite, que foi para "O cardápio pode ser personalizado?"; Instagram como link discreto). Simulador: **mínimo R$ 1.200** (decisão do Eric; ~50 convidados por 3 h), abre em 50 convidados ("a partir de R$ 1.200"), nunca mostra menos que o mínimo, **300+ convidados = sob consulta** (`quoteGuests`). Os botões de orçamento da home abrem direto em `/eventos#orcamento`.
 - Números de 27/10 (terça): 97 bebidas, Telegram 17, barra 80, 13 clientes no Telegram, pico 14–15h, Latte 19.
 
 ## Pendências
