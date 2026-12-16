@@ -21,6 +21,14 @@ When you change one, change the other in the same work:
 4. `cd telegram-bot && npm run deploy` (syncs Âncora into the worker first) and republish the
    Âncora artifact (same URL) from `ancora/ancora.html`.
 
+The home page (https://drinkbeachcoffee.com/, Portuguese, for the general public) lives in `site/`
+(Vite + React + Tailwind + GSAP). `cd site && npm install && npm run build` builds one HTML file and
+writes `telegram-bot/src/site-html.js` and `site-images.js` (commit both); the worker serves it only on
+GET/HEAD `/` (POST `/` is still Telegram's webhook) and its images at `/site/<name>.webp`.
+`npm run dev` in `site/` for a local preview. Its drinks follow the bot's `DRINKS` (same ids and order,
+checked by the test "home page: GET / serves the site…"). Keep crypto/Telegram off it; web3 is only the
+footer link to `/web3`.
+
 Operations, incidents and redeploy steps: `telegram-bot/OPERATIONS.md`.
 
 Where things stand (versions, links, pending items, user preferences): `docs/STATE.md`.
